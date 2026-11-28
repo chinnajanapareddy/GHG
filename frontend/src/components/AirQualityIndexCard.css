@@ -1,0 +1,376 @@
+/* ============================================================== */
+/* AIR QUALITY INDEX (AQI) WIDGET STYLES - 6 THRESHOLDS           */
+/* ============================================================== */
+
+.aqi-card-container {
+  width: 100%;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0e1e17 0%, #15291f 100%);
+  border: 1px solid var(--aqi-current-border, rgba(132, 204, 22, 0.4));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  padding: 24px 28px;
+  box-sizing: border-box;
+  color: #f1f5f9;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.aqi-card-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--aqi-current-color, #84cc16);
+  box-shadow: 0 0 16px var(--aqi-current-color, #84cc16);
+}
+
+.aqi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aqi-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.aqi-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.aqi-header-text h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.aqi-header-text p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 4px 0 0 0;
+}
+
+.aqi-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aqi-controls-label {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.aqi-test-btn {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aqi-test-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.aqi-test-btn.active-test {
+  background: var(--aqi-pill-bg, rgba(132, 204, 22, 0.25));
+  border-color: var(--aqi-current-color, #84cc16);
+  color: #ffffff;
+  box-shadow: 0 0 10px var(--aqi-current-glow, rgba(132, 204, 22, 0.3));
+}
+
+/* MAIN METRIC & SCALE SECTION */
+.aqi-main-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 26px;
+  margin: 22px 0;
+  align-items: center;
+}
+
+.aqi-value-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.aqi-value-box-top {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.aqi-big-number {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  margin: 10px 0;
+  color: var(--aqi-current-color, #84cc16);
+  text-shadow: 0 0 24px var(--aqi-current-glow, rgba(132, 204, 22, 0.4));
+  font-feature-settings: "tnum";
+}
+
+.aqi-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--aqi-pill-bg, rgba(132, 204, 22, 0.18));
+  color: var(--aqi-current-color, #84cc16);
+  border: 1px solid var(--aqi-current-color, #84cc16);
+}
+
+.aqi-band-text {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 8px 0 0 0;
+}
+
+/* 6-SEGMENT COLOR BAR SCALE */
+.aqi-scale-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aqi-scale-title-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.aqi-bar-wrapper {
+  position: relative;
+  padding-top: 14px;
+  padding-bottom: 24px;
+}
+
+.aqi-segmented-bar {
+  display: flex;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.aqi-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+.aqi-seg-1 { flex: 50; background: #16a34a; }   /* Good: 0-50 */
+.aqi-seg-2 { flex: 50; background: #84cc16; }   /* Satisfactory: 51-100 */
+.aqi-seg-3 { flex: 100; background: #f59e0b; }  /* Moderately Polluted: 101-200 */
+.aqi-seg-4 { flex: 100; background: #ea580c; }  /* Poor: 201-300 */
+.aqi-seg-5 { flex: 100; background: #dc2626; }  /* Very Poor: 301-400 */
+.aqi-seg-6 { flex: 100; background: #7f1d1d; }  /* Severe: 401-500 */
+
+/* POINTER / NEEDLE */
+.aqi-pointer {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 5;
+}
+
+.aqi-pointer-badge {
+  background: #ffffff;
+  color: #0f172a;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.aqi-pointer-needle {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #ffffff;
+  margin-top: 1px;
+}
+
+/* 6 THRESHOLD CARDS GRID */
+.aqi-thresholds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.aqi-threshold-card {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 9px 12px;
+  transition: all 0.2s ease;
+}
+
+.aqi-threshold-card.active-threshold {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--item-color, #84cc16);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.aqi-threshold-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.aqi-threshold-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.aqi-threshold-range {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.aqi-threshold-desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* ADVISORY ROW */
+.aqi-advisory-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--aqi-advisory-bg, rgba(132, 204, 22, 0.1));
+  border-left: 4px solid var(--aqi-current-color, #84cc16);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  margin-top: 14px;
+}
+
+.aqi-advisory-box strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* POLLUTANT SUB-GRID */
+.aqi-pollutants-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aqi-pollutant-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.aqi-pollutant-param {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.aqi-pollutant-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 4px 0 2px 0;
+}
+
+.aqi-pollutant-unit {
+  font-size: 10px;
+  color: #64748b;
+}
+
+@media (max-width: 1024px) {
+  .aqi-thresholds-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .aqi-main-row {
+    grid-template-columns: 1fr;
+  }
+  .aqi-pollutants-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .aqi-card-container {
+    padding: 16px;
+  }
+  .aqi-thresholds-grid {
+    grid-template-columns: 1fr;
+  }
+  .aqi-pollutants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,14 @@
+**/.env
+**/.env.*
+!**/.env.example
+backend/storage/ecobot/*.json
+backend/storage/ecobot/*.lock
+backend/storage/ecobot/.session-secret
+backend/storage/ecobot/*.tmp
+backend/.venv/
+backend/.venv-app/
+**/__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
+frontend/dist/
