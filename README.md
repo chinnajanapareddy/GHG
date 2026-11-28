@@ -2,8 +2,6 @@
 
 An executive sustainability monitoring dashboard and audit platform designed for **Aditya University (Department of AI & ML)** aligning with **UN SDG 13: Climate Action**.
 
----
-
 ## 🌟 Key Features & Implemented Stages
 
 The project implements the **4-Stage Campus Decarbonization Roadmap**:
