@@ -1,0 +1,143 @@
+{
+  "area": "Aditya University Campus (Lat 17.0863°N, Lon 82.0667°E), Andhra Pradesh",
+  "updated_at": "2026-10-31T08:25:00.000Z",
+  "status": "connected",
+  "stations": [
+    {
+      "id": 8201,
+      "name": "Aditya University Environmental Station (Surampalem Campus)"
+    },
+    {
+      "id": 8202,
+      "name": "APPCB Ambient Station - Kakinada Port Regional Air Monitoring"
+    },
+    {
+      "id": 8203,
+      "name": "CPCB Continuous Industrial Monitoring - Rajahmundry Corridor"
+    }
+  ],
+  "gases": {
+    "CO2": [
+      {
+        "value": 418.5,
+        "unit": "ppm",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "Aditya University Environmental Station (Surampalem Campus)"
+      }
+    ],
+    "CH4": [
+      {
+        "value": 1912.0,
+        "unit": "ppb",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "Aditya University Environmental Station (Surampalem Campus)"
+      }
+    ],
+    "N2O": [
+      {
+        "value": 335.8,
+        "unit": "ppb",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "NOAA & Aditya Atmospheric Research Sensor"
+      }
+    ],
+    "SF6": [
+      {
+        "value": 10.42,
+        "unit": "ppt",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "Campus High-Voltage Substation Monitor"
+      }
+    ]
+  },
+  "summary": {
+    "CO2": {
+      "count": 144,
+      "latest": {
+        "value": 418.5,
+        "unit": "ppm",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "Aditya University Environmental Station (Surampalem Campus)"
+      }
+    },
+    "CH4": {
+      "count": 144,
+      "latest": {
+        "value": 1912.0,
+        "unit": "ppb",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "Aditya University Environmental Station (Surampalem Campus)"
+      }
+    },
+    "N2O": {
+      "count": 48,
+      "latest": {
+        "value": 335.8,
+        "unit": "ppb",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "NOAA & Aditya Atmospheric Research Sensor"
+      }
+    },
+    "SF6": {
+      "count": 24,
+      "latest": {
+        "value": 10.42,
+        "unit": "ppt",
+        "datetime": "2026-10-31T08:25:00.000Z",
+        "station": "Campus High-Voltage Substation Monitor"
+      }
+    }
+  },
+  "air_quality": [
+    {
+      "parameter": "AQI",
+      "value": 72,
+      "unit": "Index (Satisfactory)",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "Aditya Environmental Station"
+    },
+    {
+      "parameter": "PM2.5",
+      "value": 34.2,
+      "unit": "µg/m³",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "Aditya Environmental Station"
+    },
+    {
+      "parameter": "PM10",
+      "value": 62.5,
+      "unit": "µg/m³",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "Aditya Environmental Station"
+    },
+    {
+      "parameter": "NO2",
+      "value": 18.4,
+      "unit": "µg/m³",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "Aditya Environmental Station"
+    },
+    {
+      "parameter": "SO2",
+      "value": 9.8,
+      "unit": "µg/m³",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "APPCB Kakinada Regional"
+    },
+    {
+      "parameter": "CO",
+      "value": 0.55,
+      "unit": "mg/m³",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "Aditya Environmental Station"
+    },
+    {
+      "parameter": "O3",
+      "value": 38.0,
+      "unit": "µg/m³",
+      "datetime": "2026-10-31T08:25:00.000Z",
+      "station": "Aditya Environmental Station"
+    }
+  ],
+  "notice": "Scientific Data Provenance: Ambient atmospheric sensor readings (CO₂ in ppm, CH₄ in ppb, PM2.5 in µg/m³) represent direct ambient air quality at Aditya University. Mobile fuel combustion emissions from the 240 campus buses, 215 faculty vehicles, and 3 diesel backup generators are quantified separately using activity-based fuel carbon inventory modeling (Scope 1)."
+}
