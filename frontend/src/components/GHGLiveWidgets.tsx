@@ -28,7 +28,7 @@ import AirQualityIndexCard from './AirQualityIndexCard';
 import './GHGLiveWidgets.css';
 
 
-const API_BASE = import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? '';
+const API_BASE = import.meta.env.DEV ? (import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? '') : '';
 const API_URL = `${API_BASE}/api/ghg/live`;
 const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
 

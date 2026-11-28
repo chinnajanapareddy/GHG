@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { ChevronDown, LoaderCircle, MessageSquare, Plus, Send, Sparkles, Trash2, X } from 'lucide-react';
 import './EcoBot.css';
 
-const API = import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? '';
+const API = import.meta.env.DEV ? (import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? '') : '';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string; created_at?: string };
 type Conversation = {

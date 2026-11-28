@@ -57,7 +57,7 @@ import EcoBot from './components/EcoBot';
 
 
 
-const API = import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? '';
+const API = import.meta.env.DEV ? (import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? '') : '';
 
 const PALETTE = ['#1f7a48', '#2ec4b6', '#1f7acb', '#f39c12', '#e74c3c', '#9b59b6', '#34495e', '#16a085'];
 const GEN_COLORS = ['#1f7acb', '#f39c12', '#27ae60'];

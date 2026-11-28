@@ -22,7 +22,10 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / "backend" / ".env")
 DATA_DIR = ROOT / "data"
-STORE_DIR = ROOT / "backend" / "storage" / "ecobot"
+STORE_DIR = Path(os.getenv(
+    "ECOBOT_STORAGE_DIR",
+    "/tmp/ecobot" if os.getenv("VERCEL") == "1" else str(ROOT / "backend" / "storage" / "ecobot"),
+))
 STORE_DIR.mkdir(parents=True, exist_ok=True)
 SECRET_FILE = STORE_DIR / ".session-secret"
 if os.getenv("ECOBOT_SESSION_SECRET"):
@@ -296,7 +299,8 @@ def _cookie_user(cookie: str | None, response: Response) -> str:
             pass
     user_id = secrets.token_hex(16)
     signature = hmac.new(SESSION_SECRET, user_id.encode(), hashlib.sha256).hexdigest()
-    response.set_cookie("ecobot_session", f"{user_id}.{signature}", httponly=True, samesite="lax", secure=os.getenv("COOKIE_SECURE", "false").lower() == "true", max_age=60 * 60 * 24 * 365, path="/")
+    secure_cookie = os.getenv("COOKIE_SECURE", "true" if os.getenv("VERCEL") == "1" else "false").lower() == "true"
+    response.set_cookie("ecobot_session", f"{user_id}.{signature}", httponly=True, samesite="lax", secure=secure_cookie, max_age=60 * 60 * 24 * 365, path="/")
     return user_id
 
 
